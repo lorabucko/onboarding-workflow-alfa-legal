@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\candidate.json",
+    "sha256": "cd79a787cfda4ec2f1ce373c3d9b85e9a840b7ae21a3d9d4e0841f7c6ba8256c",
+    "bytes": 7874
+  },
+  "artifact": {
+    "path": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+    "sha256": "673d3bace51c4953a8628e4458c7326a92691c878df00142f05b8120e2d530df",
+    "bytes": 957261
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.finalize.json",
+    "summaryReceipt": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T09:36:44.476Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4855,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

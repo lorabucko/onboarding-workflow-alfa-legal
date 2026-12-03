@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-03T09:38:23.670Z",
+  "specification": {
+    "path": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\candidate.json",
+    "sha256": "cd79a787cfda4ec2f1ce373c3d9b85e9a840b7ae21a3d9d4e0841f7c6ba8256c",
+    "bytes": 7874
+  },
+  "artifact": {
+    "path": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+    "sha256": "673d3bace51c4953a8628e4458c7326a92691c878df00142f05b8120e2d530df",
+    "bytes": 957261
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Projects\\Archify Test Project\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\candidate.json",
+        "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "cd79a787cfda4ec2f1ce373c3d9b85e9a840b7ae21a3d9d4e0841f7c6ba8256c",
+          "bytes": 7874
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2209,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Projects\\Archify Test Project\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\candidate.json",
+        "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "75adbb1b-6731-4099-8507-f4a4f2f34fb8",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\candidate.json",
+        "output": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+        "specification": {
+          "sha256": "cd79a787cfda4ec2f1ce373c3d9b85e9a840b7ae21a3d9d4e0841f7c6ba8256c",
+          "bytes": 7874
+        },
+        "artifact": {
+          "sha256": "673d3bace51c4953a8628e4458c7326a92691c878df00142f05b8120e2d530df",
+          "bytes": 957261
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 598,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Projects\\Archify Test Project\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+        "artifact": {
+          "sha256": "673d3bace51c4953a8628e4458c7326a92691c878df00142f05b8120e2d530df",
+          "bytes": 957261
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 4,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.111900532859681,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 8,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 6,
+            "shortEndpointSegmentCount": 6,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "request_form"
+            },
+            "minimumSourceTextPx": 7.4,
+            "minimumProjectedTextPx": 6.111900532859681,
+            "semanticTextCount": 39
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "75adbb1b-6731-4099-8507-f4a4f2f34fb8"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 433,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Projects\\Archify Test Project\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "75adbb1b-6731-4099-8507-f4a4f2f34fb8",
+        "artifact": {
+          "path": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html",
+          "sha256": "673d3bace51c4953a8628e4458c7326a92691c878df00142f05b8120e2d530df",
+          "bytes": 957261
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "onboarding-alfa-legal.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.finalize.json",
+    "summaryReceipt": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Projects\\Archify Test Project\\.archify\\workflow-onboarding-alfa-legal-20261203-103350\\onboarding-alfa-legal.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-03T09:38:28.525Z",
+  "durationMs": 4855,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T09:36:44.476Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

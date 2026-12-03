@@ -1,0 +1,280 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Nástup zamestnanca — navrhnutý proces v M365",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-onboarding-alfa-legal-20261203-103350/onboarding-alfa-legal.html",
+    "legend": {
+      "entries": {
+        "frontend": { "label": "Vstup" },
+        "backend": { "label": "Pracovný krok / automatizácia" },
+        "security": { "label": "Kontrolný bod" },
+        "external": { "label": "Osoba" },
+        "database": { "label": "Záznam" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "manager", "label": "Vedúci tímu" },
+    { "id": "hr", "label": "HR asistentka" },
+    { "id": "automation", "label": "Microsoft 365" },
+    { "id": "it", "label": "IT dodávateľ + správcovia" },
+    { "id": "operations", "label": "Procesná manažérka" },
+    { "id": "employee", "label": "Nový zamestnanec" },
+    { "id": "blocked", "label": "Čakanie / eskalácia", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "request", "label": "Žiadosť a kontrola", "fromCol": 0, "toCol": 1 },
+    { "id": "prepare", "label": "Príprava pred nástupom", "fromCol": 2, "toCol": 3 },
+    { "id": "start", "label": "Kontrola pripravenosti a 1. deň", "fromCol": 4, "toCol": 5 }
+  ],
+  "mainPath": [
+    "request_form",
+    "hr_check",
+    "create_case",
+    "hr_documents",
+    "ready_gate",
+    "first_day"
+  ],
+  "nodes": [
+    {
+      "id": "request_form",
+      "lane": "manager",
+      "col": 0,
+      "type": "frontend",
+      "label": "Odoslať žiadosť vo Forms",
+      "sublabel": "dátum, rola, úväzok, tím, prístupy"
+    },
+    {
+      "id": "hr_check",
+      "lane": "hr",
+      "col": 1,
+      "type": "security",
+      "label": "Overiť žiadosť",
+      "sublabel": "úplná a schválená; inak sa proces pozastaví"
+    },
+    {
+      "id": "complete_request",
+      "lane": "manager",
+      "col": 2,
+      "type": "external",
+      "label": "Doplniť chýbajúce údaje",
+      "sublabel": "upraviť žiadosť a znovu odoslať"
+    },
+    {
+      "id": "create_case",
+      "lane": "automation",
+      "col": 2,
+      "type": "backend",
+      "label": "Power Automate založí prípad",
+      "sublabel": "SharePoint stav; Planner úlohy"
+    },
+    {
+      "id": "hr_documents",
+      "lane": "hr",
+      "col": 3,
+      "type": "backend",
+      "label": "Zmluva a HR doklady",
+      "sublabel": "riadená šablóna; prehliadka, ak je povinná"
+    },
+    {
+      "id": "it_access",
+      "lane": "it",
+      "col": 3,
+      "type": "backend",
+      "label": "Pripraviť a otestovať prístupy",
+      "sublabel": "M365, CRM, dochádzka, priečinky"
+    },
+    {
+      "id": "assets",
+      "lane": "operations",
+      "col": 3,
+      "type": "backend",
+      "label": "Pripraviť a zaevidovať pomôcky",
+      "sublabel": "notebook, telefón, kľúče, alarm"
+    },
+    {
+      "id": "manager_induction",
+      "lane": "manager",
+      "col": 3,
+      "type": "external",
+      "label": "Určiť kolegu na zaúčanie",
+      "sublabel": "naplánovať úvod a rolu"
+    },
+    {
+      "id": "ready_gate",
+      "lane": "hr",
+      "col": 4,
+      "type": "security",
+      "label": "Kontrola pripravenosti",
+      "sublabel": "všetky povinné úlohy hotové a potvrdené"
+    },
+    {
+      "id": "first_day",
+      "lane": "employee",
+      "col": 5,
+      "type": "external",
+      "label": "1. deň: prevzatie a zaúčanie",
+      "sublabel": "podpisy poučení + smernice"
+    },
+    {
+      "id": "close_case",
+      "lane": "hr",
+      "col": 5,
+      "type": "database",
+      "label": "Uzavrieť checklist",
+      "sublabel": "zaznamenať prevzatie, podpisy a stav"
+    },
+    {
+      "id": "wait_escalate",
+      "lane": "blocked",
+      "col": 4,
+      "type": "security",
+      "label": "Čaká na úlohu / eskaláciu",
+      "sublabel": "vlastník + termín; HR sleduje"
+    }
+  ],
+  "edges": [
+    {
+      "id": "submit-for-check",
+      "from": "request_form",
+      "to": "hr_check",
+      "label": "povinné polia",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "missing-data",
+      "from": "hr_check",
+      "to": "complete_request",
+      "label": "údaje chýbajú",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "resubmit",
+      "from": "complete_request",
+      "to": "hr_check",
+      "label": "doplnená žiadosť",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "complete-data",
+      "from": "hr_check",
+      "to": "create_case",
+      "label": "úplná a potvrdená",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "assign-hr",
+      "from": "create_case",
+      "to": "hr_documents",
+      "label": "úloha + termín",
+      "variant": "default",
+      "role": "main"
+    },
+    {
+      "id": "assign-it",
+      "from": "create_case",
+      "to": "it_access",
+      "label": "úloha + termín",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "assign-assets",
+      "from": "create_case",
+      "to": "assets",
+      "label": "úloha + termín",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "assign-manager",
+      "from": "create_case",
+      "to": "manager_induction",
+      "label": "úloha + termín",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "hr-ready",
+      "from": "hr_documents",
+      "to": "ready_gate",
+      "label": "zmluva + požadované záznamy",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "it-ready",
+      "from": "it_access",
+      "to": "ready_gate",
+      "label": "prístupy otestované",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "assets-ready",
+      "from": "assets",
+      "to": "ready_gate",
+      "label": "pomôcky pripravené",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "manager-ready",
+      "from": "manager_induction",
+      "to": "ready_gate",
+      "label": "zaúčanie naplánované",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "all-ready",
+      "from": "ready_gate",
+      "to": "first_day",
+      "label": "všetko povinné potvrdené",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "not-ready",
+      "from": "ready_gate",
+      "to": "wait_escalate",
+      "label": "niečo chýba",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "day-one-record",
+      "from": "first_day",
+      "to": "close_case",
+      "label": "prevzatie + podpisy",
+      "variant": "default",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Nástroje a prehľad stavu",
+      "items": [
+        "Forms spustí Power Automate; SharePoint List je centrálny stav prípadu.",
+        "Planner pridelí úlohy, vlastníkov a termíny; Flow posiela pripomienky a upozornenia pri omeškaní.",
+        "HR a vedúci sledujú stav na jednom mieste; používajú sa existujúce licencie a systémy."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Kontroly a citlivé údaje",
+      "items": [
+        "Nástup sa označí ako pripravený až po splnení všetkých povinných úloh.",
+        "HR ukladá zmluvu a HR doklady s obmedzeným prístupom; do Planneru patrí iba stav prehliadky, nie zdravotné údaje.",
+        "Prístupy sa prideľujú podľa roly; smernice treba pred spustením aktualizovať na SharePointe a zamestnanec si ich naštuduje."
+      ]
+    }
+  ]
+}
